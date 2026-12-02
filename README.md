@@ -1,1 +1,1 @@
-Game created following the framework Monogame
+Game created following Monogame framework documentation
