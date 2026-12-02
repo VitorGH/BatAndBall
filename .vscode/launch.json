@@ -1,0 +1,20 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "BatAndBall (DesktopVK)",
+            "type": "dotnet",
+            "request": "launch",
+            "projectPath": "${workspaceFolder}/Platforms/DesktopVK/BatAndBall.DesktopVK.csproj",
+            "preLaunchTask": "Build: DesktopVK"
+        }
+        ,
+        {
+            "name": "BatAndBall (WindowsDX12)",
+            "type": "dotnet",
+            "request": "launch",
+            "projectPath": "${workspaceFolder}/Platforms/WindowsDX12/BatAndBall.WindowsDX12.csproj",
+            "preLaunchTask": "Build: WindowsDX12"
+        }
+    ]
+}
