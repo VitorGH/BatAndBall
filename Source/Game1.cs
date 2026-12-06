@@ -25,6 +25,9 @@ public class Game1 : Microsoft.Xna.Framework.Game
     private Vector2 _ballVelocity;
     private int _leftScore;
     private int _rightScore;
+    private string winner;
+    private bool paused;
+    private const int MaxPoints = 5;
     
 
     public Game1()
@@ -71,6 +74,11 @@ public class Game1 : Microsoft.Xna.Framework.Game
         float elapsed = (float)gameTime.ElapsedGameTime.TotalSeconds;
         Rectangle screen = GraphicsDevice.Viewport.Bounds;
 
+        if (paused)
+        {
+            return;
+        }
+
         _leftBat.Y += GetDirection(keyboard, Keys.W, Keys.S) * BatSpeed * elapsed;
         _rightBat.Y += GetDirection(keyboard, Keys.Up, Keys.Down) * BatSpeed * elapsed;
         _leftBat.Y = MathHelper.Clamp(_leftBat.Y, 0, screen.Height - _batTexture.Height);
@@ -98,11 +106,13 @@ public class Game1 : Microsoft.Xna.Framework.Game
         {
             _rightScore++;
             ResetBall(-1);
+            CheckWinner(_rightScore, 'r');
         }
         else if (_ballPosition.X > screen.Width)
         {
             _leftScore++;
             ResetBall(1);
+            CheckWinner(_leftScore, 'l');
         }
 
         base.Update(gameTime);
@@ -128,6 +138,13 @@ public class Game1 : Microsoft.Xna.Framework.Game
         Vector2 scoreSize = _scoreFont.MeasureString(score);
         Vector2 scorePosition = new Vector2((GraphicsDevice.Viewport.Width - scoreSize.X) / 2, 20);
         _spriteBatch.DrawString(_scoreFont, score, scorePosition, Color.White);
+
+        if (!winner.IsWhiteSpace())
+        {
+            Vector2 winnerTextSize = _scoreFont.MeasureString(winner);
+            Vector2 winnerTextPos = new Vector2((GraphicsDevice.Viewport.Width - winnerTextSize.X) / 2, GraphicsDevice.Viewport.Height / 2);
+            _spriteBatch.DrawString(_scoreFont, winner, winnerTextPos, Color.White);
+        }
 
         _spriteBatch.End();
 
@@ -172,5 +189,17 @@ public class Game1 : Microsoft.Xna.Framework.Game
         float batCenter = bat.Y + _batTexture.Height / 2f;
         _ballVelocity.Y = (ballCenter - batCenter) * 6f;
         _hitSound.Play();
+    }
+
+    private void CheckWinner(int points, char side)
+    {
+        if (points < MaxPoints) return;
+
+        winner = side == 'r' ? "right" : "left";
+        winner = "The winner is: " + winner;
+
+        _rightScore = 0;
+        _leftScore = 0;
+        paused = true;
     }
 }
