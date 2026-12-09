@@ -39,8 +39,6 @@ public class Game1 : Microsoft.Xna.Framework.Game
 
     protected override void Initialize()
     {
-        // TODO: Add your initialization logic here
-
         base.Initialize();
     }
 
@@ -76,6 +74,11 @@ public class Game1 : Microsoft.Xna.Framework.Game
 
         if (paused)
         {
+
+            if (keyboard.IsKeyDown(Keys.R) && winner != null) {
+                RestartGame();
+            }
+
             return;
         }
 
@@ -196,10 +199,17 @@ public class Game1 : Microsoft.Xna.Framework.Game
         if (points < MaxPoints) return;
 
         winner = side == 'r' ? "right" : "left";
-        winner = "The winner is: " + winner;
+        winner = "The winner is: " + winner + "\nPress R to restart";
 
         _rightScore = 0;
         _leftScore = 0;
         paused = true;
+    }
+
+    private void RestartGame()
+    {
+        _hitSound.Play(1f, 2f, 0f);
+        paused = false;
+        winner = "";
     }
 }
